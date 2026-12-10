@@ -1,5 +1,9 @@
 # SonicAid · Environmental sound classification
 
+<!-- hosted-project-site -->
+[Open the hosted project preview](https://khushx11.github.io/SonicAid/) · GitHub Pages
+<!-- /hosted-project-site -->
+
 Portfolio by [Khush Bhavin Maru](https://github.com/Khushx11) · Adelaide University (Australia) MAAIM.
 
 **Project timeline:** Undergraduate research published in **2025**. Extended in **2026** with ESC-10 environmental sound classification, a live microphone dashboard and reproducible benchmarks.
