@@ -1,7 +1,7 @@
 # SonicAid · Environmental sound classification
 
 <!-- hosted-project-site -->
-[Open the hosted project preview](https://khushx11.github.io/SonicAid/) · GitHub Pages
+[Open the hosted project preview](https://khushx11-sonic-aid.vercel.app/) · Vercel
 <!-- /hosted-project-site -->
 
 Portfolio by [Khush Bhavin Maru](https://github.com/Khushx11) · Adelaide University (Australia) MAAIM.
