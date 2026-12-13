@@ -32,6 +32,11 @@ class InferenceService:
     def ready(self) -> bool:
         return self._predictor is not None
 
+    def predict_window(self, samples):
+        if not self.ready:
+            raise RuntimeError("ESC-10 checkpoint unavailable")
+        return self._predictor.predict(samples)
+
     def start_session(self) -> str:
         session_id = f"session-{uuid4().hex}"
         self._session_service.start(session_id)
@@ -79,7 +84,7 @@ class InferenceService:
 
         # PCM16 little-endian, normalized to [-1, 1].
         samples = np.frombuffer(bytes(state["buffer"]), dtype="<i2").astype(np.float32) / 32768.0
-        label, confidence = self._predictor.predict(samples)
+        label, confidence = self.predict_window(samples)
         state["last_emitted_samples"] = state["total_samples"]
         end_seconds = state["total_samples"] / settings.streaming.sample_rate
 

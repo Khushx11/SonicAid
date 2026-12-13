@@ -29,7 +29,7 @@ jobs:
         with:
           python-version: '3.11'
           cache: pip
-      - run: python -m pip install -r requirements.txt
+      - run: python -m pip install -r requirements-dev.txt
       - name: Retrieve pinned ESC-50
         if: matrix.dataset == 'esc50'
         run: |

@@ -95,7 +95,7 @@ Run these commands from the repository root:
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 uvicorn backend.app.main:app --reload --port 8000
 ```
 
@@ -228,3 +228,9 @@ This repository documents the software architecture and implementation progress 
 ## Licence
 
 The SonicAid source code and its associated documentation are available under the [MIT License](LICENSE). External datasets, third-party dependencies, publications and separately distributed model checkpoints are governed by their respective terms. See the [model card](docs/esc10_model_card.md) for the checkpoint's provenance and intended use.
+
+### Hosted classifier
+
+Use **Try dog bark** or choose a short audio file (5 seconds minimum, 8 MiB maximum). The server scores the first five seconds using the same checked ESC-10 weights as the microphone stream. Scores describe environmental classes only. The example is part of ESC-10 and is a functional check, not an independent evaluation.
+
+The reference clip is nfrae's [rose_bark.wav](https://freesound.org/people/nfrae/sounds/100032/) (CC0), via Karol J. Piczak's [ESC-10](https://github.com/karolpiczak/ESC-50/blob/master/LICENSE) (CC BY 3.0), 1-100032-A-0.wav resampled to mono 16 kHz PCM16. Rebuild the hosted UI with `sh build-hosted.sh`. The cloud entry point uses CPU-only requirements. Local training, tests and Docker use requirements-dev.txt.

@@ -1,3 +1,4 @@
+import Clip from "./components/Clip";
 import { useState } from "react";
 import AudioCapture from "./components/AudioCapture";
 import WaveformView from "./components/WaveformView";
@@ -65,6 +66,7 @@ export default function App() {
       </header>
 
       {/* ── Capture card ──────────────────── */}
+      {import.meta.env.PROD && <Clip />}
       <AudioCapture onLastPcm={setLastPcm} stream={stream} />
 
       {/* ── Main two-column grid ───────────── */}
