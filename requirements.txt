@@ -1,8 +1,5 @@
---extra-index-url https://download.pytorch.org/whl/cpu
 fastapi==0.115.0
 pydantic-settings==2.4.0
-torch==2.3.0+cpu
-torchaudio==2.3.0+cpu
 numpy==1.26.4
 scipy==1.13.0
 loguru==0.7.2

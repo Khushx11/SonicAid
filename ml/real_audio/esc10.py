@@ -20,8 +20,11 @@ from pathlib import Path
 
 import joblib
 import numpy as np
-import torch
-import torchaudio
+try:
+    import torch
+    import torchaudio
+except ModuleNotFoundError:
+    torch = torchaudio = None
 import soundfile as sf
 from sklearn.metrics import accuracy_score, confusion_matrix, f1_score
 from sklearn.pipeline import make_pipeline
@@ -44,6 +47,27 @@ def mel_transform():
     )
 
 
+@lru_cache(maxsize=1)
+def mel_filters():
+    # HTK frequencies and unnormalised triangular filters (torchaudio defaults).
+    frequencies = np.linspace(0, RATE // 2, 513)
+    edges = 700 * (10 ** np.linspace(0, np.log10(1 + RATE / 1400), N_MELS + 2) - 1)
+    slopes = edges[:, None] - frequencies
+    widths = np.diff(edges)[:, None]
+    return np.maximum(0, np.minimum(-slopes[:-2] / widths[:-1],
+                                    slopes[2:] / widths[1:])).astype(np.float32)
+
+
+def portable_spectrum(waveform):
+    from scipy.fft import rfft
+    padded = np.pad(waveform, 512, mode="reflect")
+    frames = np.lib.stride_tricks.sliding_window_view(padded, 1024)[::320]
+    window = np.hanning(1025)[:-1].astype(np.float32)
+    power = np.abs(rfft(frames * window)) ** 2
+    mel = np.log1p(mel_filters() @ power.T)
+    return np.concatenate((mel.mean(axis=1), mel.std(axis=1, ddof=1)))
+
+
 def features(samples: np.ndarray) -> np.ndarray:
     """Return 130 finite float32 features from 5 seconds of 16k mono PCM."""
     waveform = np.asarray(samples, dtype=np.float32)
@@ -55,10 +79,13 @@ def features(samples: np.ndarray) -> np.ndarray:
         waveform = np.pad(waveform, (0, RATE * SECONDS - waveform.size))
     else:
         waveform = waveform[: RATE * SECONDS]
-    x = torch.from_numpy(waveform).unsqueeze(0)
-    with torch.no_grad():
-        mel = torch.log1p(mel_transform()(x)).squeeze(0)
-        spectral = torch.cat((mel.mean(dim=-1), mel.std(dim=-1))).numpy()
+    if torch is None:
+        spectral = portable_spectrum(waveform)
+    else:
+        x = torch.from_numpy(waveform).unsqueeze(0)
+        with torch.no_grad():
+            mel = torch.log1p(mel_transform()(x)).squeeze(0)
+            spectral = torch.cat((mel.mean(dim=-1), mel.std(dim=-1))).numpy()
     rms = np.sqrt(np.mean(np.square(waveform, dtype=np.float64)))
     zcr = np.mean(np.diff(np.signbit(waveform)).astype(np.float32))
     output = np.concatenate((spectral, [rms, zcr])).astype(np.float32)
