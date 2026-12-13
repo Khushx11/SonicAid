@@ -1,7 +1,7 @@
 # SonicAid · Environmental sound classification
 
 <!-- hosted-project-site -->
-[Open the hosted project preview](https://khushx11-sonic-aid.vercel.app/) · Vercel
+[Classify an audio clip or try the microphone](https://khushx11-sonic-aid.vercel.app/) · Vercel
 <!-- /hosted-project-site -->
 
 Portfolio by [Khush Bhavin Maru](https://github.com/Khushx11) · Adelaide University (Australia) MAAIM.
@@ -231,6 +231,6 @@ The SonicAid source code and its associated documentation are available under th
 
 ### Hosted classifier
 
-Use **Try dog bark** or choose a short audio file (5 seconds minimum, 8 MiB maximum). The server scores the first five seconds using the same checked ESC-10 weights as the microphone stream. Scores describe environmental classes only. The example is part of ESC-10 and is a functional check, not an independent evaluation.
+On Vercel, use **Try dog bark** or choose a short audio file (5 seconds minimum, 8 MiB maximum). The server scores the first five seconds using the same checked ESC-10 weights as the microphone stream. Scores describe environmental classes only. The example is part of ESC-10 and is a functional check, not an independent evaluation.
 
 The reference clip is nfrae's [rose_bark.wav](https://freesound.org/people/nfrae/sounds/100032/) (CC0), via Karol J. Piczak's [ESC-10](https://github.com/karolpiczak/ESC-50/blob/master/LICENSE) (CC BY 3.0), 1-100032-A-0.wav resampled to mono 16 kHz PCM16. Rebuild the hosted UI with `sh build-hosted.sh`. The cloud entry point uses CPU-only requirements. Local training, tests and Docker use requirements-dev.txt.

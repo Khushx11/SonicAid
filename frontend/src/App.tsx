@@ -66,7 +66,7 @@ export default function App() {
       </header>
 
       {/* ── Capture card ──────────────────── */}
-      {import.meta.env.PROD && <Clip />}
+      {import.meta.env.VITE_HOSTED === "1" && <Clip />}
       <AudioCapture onLastPcm={setLastPcm} stream={stream} />
 
       {/* ── Main two-column grid ───────────── */}
